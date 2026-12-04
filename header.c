@@ -19,7 +19,20 @@ header_t * read_header(FILE *aout_file){
 
 void print_header(header_t* hdr){
 	printf("header{\n"
-			"\tmagic %07o\n"
-			"}\n"
-			, hdr->magic);
+			"\tmagic             %06o\n"
+			"\ttext size         %06o (%u)\n"
+			"\tdata size         %06o (%u)\n"
+			"\tbss size          %06o (%u)\n"
+			"\tsymbol table size %06o (%u)\n"
+			"\tentry point       %06o\n"
+			"\tflag              %06o\n"
+			"}\n",
+			hdr->magic,
+			hdr->txt_size, hdr->txt_size,
+			hdr->data_size, hdr->data_size,
+			hdr->bss_size, hdr->bss_size,
+			hdr->syb_table_size, hdr->syb_table_size,
+			hdr->entry_pnt,
+			hdr->flag			
+	);
 }
