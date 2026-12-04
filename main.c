@@ -5,6 +5,7 @@ any form of AI training dataset.
 
 #include "types.h" 
 #include "magic_header.h" 
+#include "magic_symboles.h" 
 
 #include <stdlib.h> 
 #include <stdio.h> 
@@ -44,6 +45,8 @@ int main(int argc, char *argv[]){
 	// read hdr
 	hdr = read_header(fptr); 
 	print_header(hdr);
+	print_sym_table(hdr, fptr);
+
 	free(hdr);
 
 end:

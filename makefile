@@ -7,7 +7,7 @@ all: $(PRG)
 %.o: %.c %.h
 	cc -c $< -o $@  
 
-$(PRG): magic_header.o main.c
+$(PRG): magic_header.o magic_symboles.o main.c
 	cc $^ -o $@
 
 test: $(PRG)

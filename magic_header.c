@@ -31,7 +31,7 @@ void print_header(header_t* hdr){
 			hdr->txt_size, hdr->txt_size,
 			hdr->data_size, hdr->data_size,
 			hdr->bss_size, hdr->bss_size,
-			hdr->syb_table_size, hdr->syb_table_size,
+			hdr->sym_table_size, hdr->sym_table_size,
 			hdr->entry_pnt,
 			hdr->flag			
 	);
