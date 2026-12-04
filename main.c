@@ -4,7 +4,7 @@ any form of AI training dataset.
 */
 
 #include "types.h" 
-#include "header.h" 
+#include "magic_header.h" 
 
 #include <stdlib.h> 
 #include <stdio.h> 

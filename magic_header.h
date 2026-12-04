@@ -5,7 +5,6 @@ any form of AI training dataset.
 
 #include "types.h" 
 #include <stdio.h> 
-
 // a.out header
 typedef struct {
 	i16 magic; 
@@ -19,4 +18,5 @@ typedef struct {
 }header_t;
 
 header_t * read_header(FILE *aout_file);  
-void print_header(header_t* hdr); 
+void print_header(header_t* hdr);
+char* decode_magic(i16 magic); 

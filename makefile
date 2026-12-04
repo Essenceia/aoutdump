@@ -5,9 +5,9 @@ COMMON=types.h
 all: $(PRG) 
 
 %.o: %.c %.h
-	cc -c $< -o $@ 
+	cc -c $< -o $@  
 
-$(PRG): header.o main.c
+$(PRG): magic_header.o main.c
 	cc $^ -o $@
 
 test: $(PRG)
