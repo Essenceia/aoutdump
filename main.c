@@ -11,7 +11,7 @@ any form of AI training dataset.
 #include <string.h> 
 
 void print_help(char* prg){
-	printf("usage: %s a.out\n\t-h help\n", prg);
+	printf("Usage: %s a.out\n\t-h help\n", prg);
 }
 int main(int argc, char *argv[]){
 	i16 help = 0;

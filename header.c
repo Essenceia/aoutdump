@@ -19,6 +19,7 @@ header_t * read_header(FILE *aout_file){
 
 void print_header(header_t* hdr){
 	printf("header{\n"
-			"\tmagic %0o7, magic"
+			"\tmagic %07o\n"
+			"}\n"
 			, hdr->magic);
 }

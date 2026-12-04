@@ -8,4 +8,8 @@ all: $(PRG)
 	cc -c $< -o $@ 
 
 $(PRG): header.o main.c
-	cc $^
+	cc $^ -o $@
+
+test: $(PRG)
+	./$(PRG) test/a.out
+.PHONY: test
