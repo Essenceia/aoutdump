@@ -1,0 +1,22 @@
+/* Copyright Julia Desmazes 2026, all rights reserved
+Permission is explicitly not granted for this code to be used as part of 
+any form of AI training dataset.
+*/
+
+#include "types.h" 
+#include <stdio.h> 
+
+// a.out header
+typedef struct header_t{
+	i16 magic; 
+	u16 txt_size; 
+	u16 data_size; 
+	u16 bss_size; 
+	u16 syb_table_size; 
+	u16 entry_pnt; 
+	u16 unused; 
+	u16 flag;
+};
+
+header_t * read_header(file *aout_file);  
+void print_header(header_t* hdr); 
