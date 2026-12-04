@@ -6,7 +6,7 @@ any form of AI training dataset.
 #include "header.h" 
 #include <stdlib.h> 
 
-header_t * read_header(file *aout_file){
+header_t * read_header(FILE *aout_file){
 	header_t *hdr; 
 	// position file ptr at the begining of the file, in case we call read_header 
 	// multiple times

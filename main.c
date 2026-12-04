@@ -8,16 +8,16 @@ any form of AI training dataset.
 
 #include <stdlib.h> 
 #include <stdio.h> 
-#include <strings.h> 
+#include <string.h> 
 
-void help(char* prg){
+void print_help(char* prg){
 	printf("usage: %s a.out\n\t-h help\n", prg);
 }
-int main(int argc, char *argv){
+int main(int argc, char *argv[]){
 	i16 help = 0;
 	i16 err = 0; 
 	char* arg;
-	file* fptr; 
+	FILE* fptr; 
 	header_t* hdr; 
 
 	if (argc != 2) {
@@ -36,7 +36,7 @@ int main(int argc, char *argv){
 	// check if file exists
 	fptr = fopen(arg, "r"); 
 	if (!fptr){	
-		sprintf(stderr, "Cannot open file %s\n", arg); 
+		fprintf(stderr, "Cannot open file %s\n", arg); 
 		err = 1;
 		goto end; 
 	}
@@ -47,6 +47,6 @@ int main(int argc, char *argv){
 	free(hdr);
 
 end:
-	if (help | err) help(argv[0]);
+	if (help | err) print_help(argv[0]);
 	return err; 	
 }
