@@ -6,27 +6,38 @@ any form of AI training dataset.
 #include "magic_symboles.h" 
 #include <assert.h> 
 
+#define SYM_NAME_MAX 32
+
 void print_sym_table(header_t *hdr, FILE* file){
+	char name[SYM_NAME_MAX];  	
 	sym_table_entry_t n; 
 	u16 i, cnt; 
-	u16 t_off = sizeof(header_t) + hdr->txt_size + hdr->data_size + hdr->bss_size;
+	u16 off = sizeof(header_t) + hdr->txt_size + hdr->data_size + hdr->bss_size;
 	// goto start of symbole table
-	i16 err = fseek(file, t_off, SEEK_SET); 
-	assert(err == 0); 
+	i16 err;
 	cnt = hdr->sym_table_size / sizeof(sym_table_entry_t);
 
-	printf("symbole table{\n");
-
+	printf("%07o : symbole table entries = %u {\n", off, cnt);
+	
 	for(i = 0; i < cnt; i++){
-		err = fread(&n,sizeof(sym_table_entry_t), 1, file);
-		assert(err == 0); 
-		printf("\t{name  %s\n"
-			   "\t type  %s\n"
-			   "\t value %06o (%u)}\n",
-				n.name, 
+		err = fseek(file, off, SEEK_SET); 
+		assert(fread(&n,sizeof(sym_table_entry_t), 1, file));
+		// read symbol name
+		err = fseek(file, n.name_addr, SEEK_SET); 
+		assert(fread(name,SYM_NAME_MAX, 1, file));
+		
+
+		printf("%07o : {name  %s\n"
+			   "\ttype  %s\n"
+			   "\tvalue %06o (%u)}\n",
+				off,
+				name, 
 				decode_symbole_type(n.type),
 				n.value, n.value);		 	
+		
+		off += sizeof(sym_table_entry_t); 
 	}
+	printf("}\n"); 
 };
 
 #define  N_UNDF	    0x0        /* undefined */

@@ -18,7 +18,7 @@ header_t * read_header(FILE *aout_file){
 }
 
 void print_header(header_t* hdr){
-	printf("header{\n"
+	printf("%07o : header{\n"
 			"\tmagic             %06o (%s)\n"
 			"\ttext size         %06o (%u)\n"
 			"\tdata size         %06o (%u)\n"
@@ -27,6 +27,7 @@ void print_header(header_t* hdr){
 			"\tentry point       %06o\n"
 			"\tflag              %06o\n"
 			"}\n",
+			0,
 			hdr->magic, decode_magic(hdr->magic),
 			hdr->txt_size, hdr->txt_size,
 			hdr->data_size, hdr->data_size,

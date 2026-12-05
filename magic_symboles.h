@@ -11,7 +11,7 @@ any form of AI training dataset.
 #include "magic_header.h"
 
 typedef struct {
-     char	    *name;
+     char	    name_addr;
      char	    type; 
      char	    ovly;  
      u16	    value;
